@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 17th Birthday Dinu Manika • Dec 4, 2026 💖✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700;800&family=Great+Vibes&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #420829;
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', 'Quicksand', sans-serif;
+      color: #fff;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Clearer Dinu Manika Photo Background + Romantic Pink Tint (No Galaxy) */
+    .photo-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .photo-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      filter: blur(1px) brightness(0.84) saturate(1.18);
+      transform: scale(1.05);
+      animation: bgGentleMove 15s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes bgGentleMove {
+      0% { transform: scale(1.04) translate3d(0, 0, 0); }
+      100% { transform: scale(1.1) translate3d(-1.2%, -1%, 0); }
+    }
+
+    .photo-bg-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 77, 136, 0.14), rgba(44, 4, 26, 0.44) 78%),
+        linear-gradient(160deg, rgba(110, 12, 62, 0.22) 0%, rgba(30, 2, 18, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Start Screen */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(34, 3, 20, 0.58);
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+
+    .start-screen.hide {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
+
+    .start-card {
+      max-width: 400px;
+      width: 100%;
+      background: rgba(62, 8, 38, 0.44);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 26px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .date-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.18);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      color: #ffe082;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    .start-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.95rem;
+      color: #ffb3c8;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .start-sub {
+      font-family: 'Quicksand', 'Noto Sans Sinhala', sans-serif;
+      font-size: 0.9rem;
+      color: #fff0f6;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .play-btn {
+      background: linear-gradient(135deg, #ff4d8d, #ff8fa3, #ffbe0b);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Quicksand', 'Abhaya Libre', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 77, 141, 0.5);
+      transition: transform 0.2s ease;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    .play-btn:hover { transform: scale(1.04); }
+
+    /* Top HUD */
+    .hud-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 16;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-bar.show { display: flex; }
+
+    .hud-btn {
+      background: rgba(58, 8, 36, 0.42);
+      border: 1px solid rgba(255, 179, 202, 0.42);
+      color: #fff0f6;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: 'Quicksand', 'Abhaya Libre', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      transition: background 0.2s ease;
+    }
+    .hud-btn:hover { background: rgba(255, 77, 141, 0.5); }
+
+    /* Scene Box */
+    .scene-box {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .scene-box.active { display: flex; }
+    .scene-box.fade-out { opacity: 0; transform: scale(0.96); }
+
+    /* Stage 1: Far-apart Bow (far left) & Heart Target (far right) */
+    .far-bow-unit {
+      position: fixed;
+      left: clamp(8px, 3vw, 44px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 140px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      cursor: grab;
+      z-index: 8;
+    }
+    .far-bow-unit:active { cursor: grabbing; }
+
+    .bow-svg {
+      width: 118px;
+      height: 240px;
+      overflow: visible;
+    }
+
+    .arrow-shaft {
+      position: absolute;
+      left: 30px;
+      top: 50%;
+      transform: translate3d(0, -50%, 0);
+      font-size: 34px;
+      filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.85));
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .far-target-unit {
+      position: fixed;
+      right: clamp(14px, 6.5vw, 96px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 168px;
+      height: 168px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+    }
+
+    .heart-target-badge {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 77, 136, 0.36), rgba(58, 7, 36, 0.42));
+      border: 3px solid #ffb3c8;
+      box-shadow: 0 0 38px rgba(255, 77, 136, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+    }
+    .heart-target-badge.hit-glow {
+      transform: scale(1.16);
+      box-shadow: 0 0 58px rgba(255, 77, 136, 0.95), 0 0 85px rgba(255, 209, 102, 0.5);
+    }
+
+    .target-label-txt {
+      margin-top: 8px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      color: #ffd166;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .far-bow-unit {
+        left: 50%;
+        top: auto;
+        bottom: 78px;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 105px;
+        justify-content: center;
+      }
+      .bow-svg {
+        width: 150px;
+        height: 96px;
+        transform: rotate(-90deg);
+      }
+      .arrow-shaft {
+        left: 50%;
+        top: 52px;
+        transform: translate3d(-50%, -50%, 0) rotate(-90deg);
+      }
+      .far-target-unit {
+        right: 50%;
+        top: 22%;
+        transform: translate(50%, -50%);
+      }
+    }
+
+    .bow-guide-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(56, 8, 35, 0.42);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Quicksand', 'Abhaya Libre', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffd166;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+    }
+
+    /* Transparent Sinhala Romantic Typewriter Text Card */
+    .type-text-card {
+      display: none;
+      max-width: 450px;
+      background: rgba(58, 7, 36, 0.30);
+      border: 1px solid rgba(255, 209, 102, 0.42);
+      border-radius: 24px;
+      padding: 18px 22px;
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.85;
+      letter-spacing: 0.3px;
+      color: #fff8fb;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88), 0 0 18px rgba(255, 77, 136, 0.55);
+      z-index: 9;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+    }
+    .type-text-card.show {
+      display: block;
+      animation: cardPop 0.35s ease;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .type-cursor {
+      display: inline-block;
+      color: #ffd166;
+      font-weight: 700;
+      animation: blinkCursor 0.75s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Step 2: Layer-by-Layer 17th Cake Build + Candle */
+    .cake-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 7.2vw, 4.5rem);
+      color: #ffd166;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 77, 141, 0.75);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .cake-sub-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffb3c8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+    }
+
+    .cake-build-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 26px;
+      cursor: pointer;
+    }
+
+    .cake-step {
+      opacity: 0;
+      transform: translateY(-26px);
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .cake-step.built {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cake-candle {
+      width: 8px;
+      height: 22px;
+      background: repeating-linear-gradient(45deg, #fff3b0, #fff3b0 4px, #ff4d8d 4px, #ff4d8d 8px);
+      border-radius: 4px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .cake-flame {
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      width: 14px;
+      height: 19px;
+      background: radial-gradient(circle at 50% 70%, #fff8d6 15%, #ffd166 55%, #ff4d6d 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 16px #ffd166;
+      animation: flamePulse 0.34s infinite alternate;
+    }
+
+    @keyframes flamePulse {
+      0% { transform: translate3d(-50%, 0, 0) scale(1) rotate(-3deg); }
+      100% { transform: translate3d(-50%, 0, 0) scale(1.16) rotate(3deg); }
+    }
+
+    .cake-t1 {
+      width: 96px; height: 32px;
+      background: linear-gradient(180deg, #ff9ebb, #ff4d6d);
+      border-radius: 12px 12px 6px 6px;
+      border-top: 3px solid #fff0f5;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px; font-weight: 700;
+    }
+    .cake-t2 {
+      width: 134px; height: 35px;
+      background: linear-gradient(180deg, #ffb3c6, #c9184a);
+      border-radius: 11px 11px 6px 6px;
+      border-top: 2px dashed #ffd166;
+    }
+    .cake-t3 {
+      width: 172px; height: 40px;
+      background: linear-gradient(180deg, #ff758f, #800f2f);
+      border-radius: 12px 12px 9px 9px;
+      border-bottom: 3px solid #ffd166;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; font-size: 14px;
+    }
+    .cake-plate {
+      width: 196px; height: 10px;
+      background: linear-gradient(90deg, #ffd166, #fff5f8, #ffd166);
+      border-radius: 999px; margin-top: 3px;
+    }
+
+    .cake-caption {
+      margin-top: 12px;
+      font-family: 'Quicksand', 'Abhaya Libre', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffd166;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .final-wish-card {
+      display: none;
+      margin-top: 12px;
+      max-width: 490px;
+      background: rgba(58, 7, 36, 0.26);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 20px;
+      padding: 12px 16px;
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.85;
+      letter-spacing: 0.3px;
+      color: #ffe89e;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+    }
+    .final-wish-card.show {
+      display: block;
+    }
+
+    /* Interactive Touch Seal between Stages */
+    .touch-seal-wrap {
+      display: none;
+      margin-top: 16px;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      z-index: 12;
+    }
+    .touch-seal-wrap.show {
+      display: flex;
+      animation: cardPop 0.4s ease;
+    }
+
+    .touch-heart-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 77, 136, 0.55), rgba(88, 9, 50, 0.55));
+      border: 2.5px solid #ffd166;
+      box-shadow: 0 0 34px rgba(255, 77, 136, 0.85), 0 0 56px rgba(255, 209, 102, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      animation: sealBeat 1.15s ease-in-out infinite alternate;
+    }
+
+    @keyframes sealBeat {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.14); }
+    }
+
+    .touch-seal-hint {
+      background: rgba(54, 6, 32, 0.36);
+      border: 1px solid rgba(255, 209, 102, 0.48);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffe89e;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Transparent Stage 3 & Stage 4 Cards */
+    .letter-box-card {
+      max-width: 450px;
+      width: 100%;
+      background: rgba(58, 7, 36, 0.28);
+      border: 1px solid rgba(255, 209, 102, 0.42);
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+
+    .letter-heading {
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffd166;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .letter-body {
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.9;
+      letter-spacing: 0.3px;
+      color: #fff8fb;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+      min-height: 130px;
+    }
+
+    .sweet-note-pill {
+      margin-top: 12px;
+      display: inline-block;
+      background: rgba(255, 77, 136, 0.22);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffe89e;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .sweet-note-pill:hover {
+      background: rgba(255, 77, 136, 0.36);
+      transform: scale(1.02);
+    }
+
+    .keepsake-mini-photo {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 18px;
+      border: 2.5px solid #ffd166;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .letter-sign {
+      margin-top: 14px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.25rem;
+      color: #ffb3c8;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .ending-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="photo-bg-layer">
+    <img
+      class="photo-bg-img"
+      src="photo.jpg"
+      alt="Dinu Manika Background"
+      onerror="if(!this.dataset.triedPng){ this.dataset.triedPng='1'; this.src='photo.png'; }"
+    />
+  </div>
+  <div class="photo-bg-tint"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="start-screen" id="startScreen">
+    <div class="start-card">
+      <div class="date-pill">🗓️ DECEMBER 4, 2026 • SWEET 17</div>
+      <h1 class="start-title">Happy Birthday,<br>Dinu Manika</h1>
+      <p class="start-sub">Pull the far bow & shoot the heart once to begin your 17th birthday surprise!</p>
+      <button class="play-btn" id="startBtn">▶ Start Surprise</button>
+    </div>
+  </div>
+
+  <div class="hud-bar" id="hudBar">
+    <span class="hud-btn" id="stepBadge" style="cursor:default;">💘 1/4 • Far Bow Shot</span>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="hud-btn" id="fireworksBtn">🎆 Heart Fireworks</button>
+      <button class="hud-btn" id="nextStageBtn">Next ➡</button>
+      <button class="hud-btn" id="replayStageBtn">🔁 Replay</button>
+      <button class="hud-btn" id="soundBtn">🔊 Music On</button>
+    </div>
+  </div>
+
+  <section class="scene-box" id="bowScene">
+    <div class="far-bow-unit" id="farBowUnit">
+      <svg class="bow-svg" viewBox="0 0 125 240">
+        <path d="M28 16 C92 60, 92 180, 28 224" fill="none" stroke="#ffb3c8" stroke-width="6.5" stroke-linecap="round" />
+        <polyline id="bowString" points="28,16 28,120 28,224" fill="none" stroke="#ffd166" stroke-width="2.2" />
+      </svg>
+      <div class="arrow-shaft" id="arrowShaft">💘</div>
+    </div>
+
+    <div class="type-text-card" id="shotTypeCard">
+      <span id="shotTypeText"></span><span class="type-cursor">|</span>
+    </div>
+
+    <div class="far-target-unit" id="farTargetUnit">
+      <div class="heart-target-badge" id="heartTargetBadge">💖</div>
+      <div class="target-label-txt">Dinu Manika</div>
+    </div>
+
+    <div class="bow-guide-pill" id="bowGuidePill">🏹 Pull backward (left) & release to shoot the heart!</div>
+  </section>
+
+  <section class="scene-box" id="cakeScene">
+    <h2 class="cake-script-title">Happy 17th Birthday!</h2>
+    <div class="cake-sub-label">DINU MANIKA • DECEMBER 4, 2026</div>
+
+    <div class="cake-build-wrap" id="cakeBuildWrap">
+      <div class="cake-step cake-candle" id="sCandle"><span class="cake-flame" id="sFlame"></span></div>
+      <div class="cake-step cake-t1" id="sT1">17 ✨</div>
+      <div class="cake-step cake-t2" id="sT2"></div>
+      <div class="cake-step cake-t3" id="sT3">🍓 💖 🍓</div>
+      <div class="cake-step cake-plate" id="sPlate"></div>
+    </div>
+
+    <p class="cake-caption" id="cakeCaption">🕯️ Tap the cake candle to blow it out & launch fireworks!</p>
+    <div class="final-wish-card" id="finalWishCard">
+      <span id="finalTypeText"></span><span class="type-cursor">|</span>
+    </div>
+
+    <div class="touch-seal-wrap" id="touchSealWrap">
+      <div class="touch-heart-btn" id="touchHeartBtn">💌</div>
+      <div class="touch-seal-hint">✨ මගේ සුදුට තව ලියුමක් තියෙනවා — Heart එක Touch කරන්න ✨</div>
+    </div>
+  </section>
+
+  <section class="scene-box" id="letterScene">
+    <div class="letter-box-card">
+      <div class="letter-heading">මගේ සුදුට 💖</div>
+      <div class="letter-body">
+        <span id="letterTypeText"></span><span class="type-cursor">|</span>
+      </div>
+      <div class="sweet-note-pill" id="sweetNoteBtn">🌸 Tap for Sweet Note (1/5): ඔයාගේ හිනාව තමයි මගේ ලෝකේ ලස්සනම දේ</div>
+      <div class="letter-sign">Dinu Manika • Sweet 17 ✨</div>
+    </div>
+
+    <div class="touch-seal-wrap" id="letterSealWrap">
+      <div class="touch-heart-btn" id="letterHeartBtn">💖</div>
+      <div class="touch-seal-hint">✨ අන්තිම පොරොන්දුව බලන්න Heart එක Touch කරන්න ✨</div>
+    </div>
+  </section>
+
+  <section class="scene-box" id="endingScene">
+    <div class="letter-box-card">
+      <img
+        class="keepsake-mini-photo"
+        src="photo.jpg"
+        alt="Dinu Manika Keepsake"
+        onerror="if(!this.dataset.triedPng){ this.dataset.triedPng='1'; this.src='photo.png'; }"
+      />
+      <div class="letter-heading">17 වෙනි පොරොන්දුව 💫</div>
+      <div class="letter-body">
+        <span id="endingTypeText"></span><span class="type-cursor">|</span>
+      </div>
+      <div class="letter-sign">Forever Yours • Dec 4, 2026 💖</div>
+      <div class="ending-actions">
+        <button class="hud-btn" id="endingBurstBtn">💖 More Heart Fireworks</button>
+        <button class="hud-btn" id="endingReplayBtn">🔁 Watch Again</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+
+    function resizeFx() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFx();
+    window.addEventListener('resize', resizeFx);
+
+    const pinkCols = ['#ff4d8d', '#ff758f', '#ffd166', '#ffb3c8', '#fff0f6', '#ff2a78'];
+    const sparkCols = ['#ff4d8d', '#ffd166', '#ff9ebb', '#ffbe0b', '#ffffff', '#ff758f'];
+    const photoHearts = [];
+    const lanterns = [];
+    const stars = [];
+    const burstHearts = [];
+    const fireworks = [];
+    const heartTrailPts = [];
+    let showHeartTrail = false;
+
+    function drawHeart(x, y, size, rot, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topH = size * 0.3;
+      ctx.moveTo(0, topH);
+      ctx.bezierCurveTo(0, 0, -size * 0.5, 0, -size * 0.5, topH);
+      ctx.bezierCurveTo(-size * 0.5, (size + topH) * 0.5, 0, (size + topH) * 0.85, 0, size);
+      ctx.bezierCurveTo(0, (size + topH) * 0.85, size * 0.5, (size + topH) * 0.5, size * 0.5, topH);
+      ctx.bezierCurveTo(size * 0.5, 0, 0, 0, 0, topH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLantern(l) {
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      ctx.globalAlpha = l.a;
+      ctx.fillStyle = 'rgba(255, 209, 102, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(-l.w * 0.5, -l.h * 0.5, l.w, l.h, 5);
+      ctx.fill();
+      ctx.fillStyle = '#fff8d6';
+      ctx.beginPath();
+      ctx.arc(0, 1, l.w * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    for (let i = 0; i < 54; i++) {
+      photoHearts.push({
+        x: Math.random() * 1920,
+        y: Math.random() * 1080,
+        size: Math.random() * 12 + 10,
+        vx: (Math.random() - 0.5) * 1.0,
+        vy: -(Math.random() * 1.05 + 0.7),
+        sway: Math.random() * Math.PI * 2,
+        rot: (Math.random() - 0.5) * 0.45,
+        col: pinkCols[i % pinkCols.length],
+        a: Math.random() * 0.6 + 0.28
+      });
+    }
+
+    for (let i = 0; i < 12; i++) {
+      lanterns.push({
+        x: Math.random() * 1920,
+        y: Math.random() * 1080,
+        w: 12,
+        h: 15,
+        vy: -(Math.random() * 0.45 + 0.3),
+        sway: Math.random() * Math.PI * 2,
+        a: Math.random() * 0.45 + 0.3
+      });
+    }
+
+    for (let i = 0; i < 32; i++) {
+      stars.push({
+        x: Math.random() * 1920,
+        y: Math.random() * 1080,
+        r: Math.random() * 1.8 + 0.8,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function spawnHeartBurst(bx, by, count = 48) {
+      const room = Math.max(0, 150 - burstHearts.length);
+      const tot = Math.min(count, room);
+      for (let i = 0; i < tot; i++) {
+        const ang = (Math.PI * 2 * i) / tot + (Math.random() - 0.5) * 0.25;
+        const spd = Math.random() * 5.2 + 1.8;
+        burstHearts.push({
+          x: bx, y: by,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2,
+          size: Math.random() * 8 + 8,
+          rot: (Math.random() - 0.5) * 0.6,
+          col: pinkCols[i % pinkCols.length],
+          a: 1
+        });
+      }
+    }
+
+    function launchFirework(fx, fy) {
+      if (fireworks.length > 220) return;
+      const count = 36;
+      const col = sparkCols[Math.floor(Math.random() * sparkCols.length)];
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const spd = Math.random() * 4.8 + 1.8;
+        fireworks.push({
+          x: fx, y: fy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.6,
+          col: i % 3 === 0 ? '#ffd166' : col,
+          a: 1,
+          r: Math.random() * 2.3 + 1.8
+        });
+      }
+    }
+
+    function launchHeartFirework(hxCenter, hyCenter, scale = 4.6) {
+      if (fireworks.length > 240) return;
+      const pts = 44;
+      const baseCol = sparkCols[Math.floor(Math.random() * sparkCols.length)];
+      for (let i = 0; i < pts; i++) {
+        const t = (Math.PI * 2 * i) / pts;
+        const dx = 16 * Math.pow(Math.sin(t), 3);
+        const dy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        fireworks.push({
+          x: hxCenter,
+          y: hyCenter,
+          vx: (dx / 16) * scale,
+          vy: (dy / 16) * scale,
+          col: i % 2 === 0 ? '#ff4d8d' : (i % 3 === 0 ? '#ffd166' : baseCol),
+          a: 1,
+          r: 2.7
+        });
+      }
+    }
+
+    function launchFireworkSalvo() {
+      launchHeartFirework(W * 0.5, H * 0.25, 5.2);
+      setTimeout(() => launchHeartFirework(W * 0.26, H * 0.32, 4.1), 220);
+      setTimeout(() => launchHeartFirework(W * 0.74, H * 0.30, 4.1), 420);
+      setTimeout(() => {
+        launchFirework(W * 0.38, H * 0.24);
+        launchFirework(W * 0.62, H * 0.24);
+      }, 620);
+    }
+
+    function startHeartTrailAround(cx, cy, rad = 100) {
+      heartTrailPts.length = 0;
+      const steps = 66;
+      for (let i = 0; i < steps; i++) {
+        const t = (Math.PI * 2 * i) / steps;
+        const hx = 16 * Math.pow(Math.sin(t), 3) / 16;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16;
+        heartTrailPts.push({
+          x: cx + hx * rad,
+          y: cy + hy * rad - 6,
+          col: pinkCols[i % pinkCols.length],
+          delay: i * 16,
+          shown: false
+        });
+      }
+      showHeartTrail = true;
+      const t0 = performance.now();
+      const iv = setInterval(() => {
+        const elapsed = performance.now() - t0;
+        for (let i = 0; i < heartTrailPts.length; i++) {
+          if (elapsed >= heartTrailPts[i].delay) heartTrailPts[i].shown = true;
+        }
+        if (elapsed > 1800) clearInterval(iv);
+      }, 35);
+    }
+
+    function loopCanvas() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        st.phase += 0.04;
+        const sa = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.phase));
+        ctx.save();
+        ctx.globalAlpha = sa;
+        ctx.fillStyle = '#fff5cc';
+        ctx.beginPath();
+        ctx.arc(st.x % Math.max(1, W), st.y % Math.max(1, H), st.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < lanterns.length; i++) {
+        const l = lanterns[i];
+        l.sway += 0.015;
+        l.x += Math.sin(l.sway) * 0.45;
+        l.y += l.vy;
+        if (l.y < -30) {
+          l.y = H + 25;
+          l.x = Math.random() * W;
+        }
+        drawLantern(l);
+      }
+
+      for (let i = 0; i < photoHearts.length; i++) {
+        const ph = photoHearts[i];
+        ph.sway += 0.022;
+        ph.x += ph.vx + Math.sin(ph.sway) * 0.5;
+        ph.y += ph.vy;
+        if (ph.y < -30) {
+          ph.y = H * (0.45 + Math.random() * 0.55);
+          ph.x = W * (0.1 + Math.random() * 0.8);
+        }
+        drawHeart(ph.x, ph.y, ph.size, ph.rot + Math.sin(ph.sway) * 0.14, ph.col, ph.a);
+      }
+
+      if (showHeartTrail) {
+        for (let i = 0; i < heartTrailPts.length; i++) {
+          const pt = heartTrailPts[i];
+          if (!pt.shown) continue;
+          ctx.save();
+          ctx.fillStyle = pt.col;
+          ctx.globalAlpha = 0.95;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      for (let i = burstHearts.length - 1; i >= 0; i--) {
+        const b = burstHearts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.05;
+        b.a -= 0.015;
+        if (b.a <= 0) { burstHearts.splice(i, 1); continue; }
+        drawHeart(b.x, b.y, b.size, b.rot, b.col, b.a);
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.x += fw.vx;
+        fw.y += fw.vy;
+        fw.vy += 0.045;
+        fw.vx *= 0.985;
+        fw.a -= 0.015;
+        if (fw.a <= 0) { fireworks.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fw.a);
+        ctx.fillStyle = fw.col;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(loopCanvas);
+    }
+    requestAnimationFrame(loopCanvas);
+
+    const songAudio = new Audio('song.mp3');
+    songAudio.loop = true;
+    let hasSong = false;
+    songAudio.addEventListener('canplaythrough', () => { hasSong = true; });
+
+    let aCtx = null, isPlaying = false, loopTimer = null;
+    function tone(freq, t, dur) {
+      if (!aCtx) return;
+      const o = aCtx.createOscillator();
+      const g = aCtx.createGain();
+      o.connect(g); g.connect(aCtx.destination);
+      o.type = 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.15, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.start(t); o.stop(t + dur);
+    }
+    function startPiano() {
+      if (isPlaying) return;
+      aCtx = new (window.AudioContext || window.webkitAudioContext)();
+      isPlaying = true;
+      const notes = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23, 261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66, 466.16, 466.16, 440.00, 349.23, 392.00, 349.23];
+      const beats = [0.5, 0.5, 1, 1, 1, 2, 0.5, 0.5, 1, 1, 1, 2, 0.5, 0.5, 1, 1, 1, 1, 2, 0.5, 0.5, 1, 1, 1, 2];
+      const run = () => {
+        if (!isPlaying || !aCtx) return;
+        let now = aCtx.currentTime, tot = 0;
+        for (let i = 0; i < notes.length; i++) {
+          tone(notes[i], now + tot, beats[i] * 0.5);
+          tot += beats[i] * 0.5;
+        }
+        return tot * 1000;
+      };
+      const ms = run();
+      loopTimer = setInterval(run, ms);
+    }
+    function startSound() {
+      if (hasSong) songAudio.play().then(() => { isPlaying = true; }).catch(startPiano);
+      else startPiano();
+    }
+    function stopSound() {
+      isPlaying = false;
+      if (hasSong) songAudio.pause();
+      if (loopTimer) clearInterval(loopTimer);
+      if (aCtx) { aCtx.close(); aCtx = null; }
+    }
+
+    let typeIntervalId = null;
+    function typeLetters(cardEl, targetSpan, fullText, speedMs = 75, onDone = null) {
+      if (typeIntervalId) { clearInterval(typeIntervalId); typeIntervalId = null; }
+      targetSpan.textContent = '';
+      if (cardEl) cardEl.classList.add('show');
+      let idx = 0;
+      typeIntervalId = setInterval(() => {
+        if (idx >= fullText.length) {
+          clearInterval(typeIntervalId);
+          typeIntervalId = null;
+          if (onDone) onDone();
+          return;
+        }
+        targetSpan.textContent += fullText.charAt(idx);
+        idx++;
+      }, speedMs);
+    }
+
+    const startScreen = document.getElementById('startScreen');
+    const hudBar = document.getElementById('hudBar');
+    const stepBadge = document.getElementById('stepBadge');
+
+    const bowScene = document.getElementById('bowScene');
+    const farBowUnit = document.getElementById('farBowUnit');
+    const bowString = document.getElementById('bowString');
+    const arrowShaft = document.getElementById('arrowShaft');
+    const heartTargetBadge = document.getElementById('heartTargetBadge');
+    const bowGuidePill = document.getElementById('bowGuidePill');
+    const shotTypeCard = document.getElementById('shotTypeCard');
+    const shotTypeText = document.getElementById('shotTypeText');
+
+    const cakeScene = document.getElementById('cakeScene');
+    const cakeBuildWrap = document.getElementById('cakeBuildWrap');
+    const sFlame = document.getElementById('sFlame');
+    const cakeCaption = document.getElementById('cakeCaption');
+    const finalWishCard = document.getElementById('finalWishCard');
+    const finalTypeText = document.getElementById('finalTypeText');
+    const touchSealWrap = document.getElementById('touchSealWrap');
+    const cakeSteps = [
+      document.getElementById('sPlate'),
+      document.getElementById('sT3'),
+      document.getElementById('sT2'),
+      document.getElementById('sT1'),
+      document.getElementById('sCandle')
+    ];
+
+    const letterScene = document.getElementById('letterScene');
+    const letterTypeText = document.getElementById('letterTypeText');
+    const sweetNoteBtn = document.getElementById('sweetNoteBtn');
+    const letterSealWrap = document.getElementById('letterSealWrap');
+
+    const endingScene = document.getElementById('endingScene');
+    const endingTypeText = document.getElementById('endingTypeText');
+
+    const sweetNotes = [
+      'ඔයාගේ හිනාව තමයි මගේ ලෝකේ ලස්සනම දේ',
+      'ඔයා කතා කරද්දී දැනෙන සැනසීම වෙන කොහේවත් නෑ',
+      'හැම දුකකදීම මට ශක්තිය වුණේ ඔයා',
+      'දෙසැම්බර් 4 මට හැමදාම විශේෂ දවසක්',
+      '17ක් වුණත්, හැමදාම මගේ පුංචි සුදු ඔයාමයි'
+    ];
+    let noteIdx = 0;
+
+    let currentStage = 1;
+    let pulling = false;
+    let pStartX = 0, pStartY = 0;
+    let pullAmt = 0;
+    let arrowFired = false;
+    let stageTimers = [];
+
+    function clearStageTimers() {
+      stageTimers.forEach(id => clearTimeout(id));
+      stageTimers = [];
+      if (typeIntervalId) { clearInterval(typeIntervalId); typeIntervalId = null; }
+    }
+
+    function resetBow() {
+      pulling = false;
+      arrowFired = false;
+      pullAmt = 0;
+      arrowShaft.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+      arrowShaft.style.opacity = '1';
+      arrowShaft.style.transform = 'translate3d(0px, -50%, 0px) rotate(0deg)';
+      bowString.setAttribute('points', '28,16 28,120 28,224');
+    }
+
+    function buildCakeSequence() {
+      cakeSteps.forEach(el => el.classList.remove('built'));
+      sFlame.style.display = 'block';
+      finalWishCard.classList.remove('show');
+      finalTypeText.textContent = '';
+      touchSealWrap.classList.remove('show');
+      cakeCaption.textContent = '🕯️ Tap the cake candle to blow it out & launch fireworks!';
+
+      cakeSteps.forEach((step, idx) => {
+        const t = setTimeout(() => {
+          step.classList.add('built');
+          const r = step.getBoundingClientRect();
+          spawnHeartBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, 14);
+        }, idx * 250);
+        stageTimers.push(t);
+      });
+    }
+
+    function goStage(num) {
+      clearStageTimers();
+      showHeartTrail = false;
+      currentStage = num;
+      bowScene.classList.remove('active', 'fade-out');
+      cakeScene.classList.remove('active', 'fade-out');
+      letterScene.classList.remove('active', 'fade-out');
+      endingScene.classList.remove('active', 'fade-out');
+
+      if (num === 1) {
+        stepBadge.textContent = '💘 1/4 • Far Bow Shot';
+        bowScene.classList.add('active');
+        heartTargetBadge.classList.remove('hit-glow');
+        shotTypeCard.classList.remove('show');
+        shotTypeText.textContent = '';
+        bowGuidePill.style.display = 'inline-block';
+        bowGuidePill.textContent = '🏹 Pull backward (left) & release to shoot the heart!';
+        resetBow();
+      } else if (num === 2) {
+        stepBadge.textContent = '🎂 2/4 • 17th Cake';
+        cakeScene.classList.add('active');
+        buildCakeSequence();
+      } else if (num === 3) {
+        stepBadge.textContent = '💌 3/4 • Love Letter';
+        letterScene.classList.add('active');
+        letterSealWrap.classList.remove('show');
+        noteIdx = 0;
+        sweetNoteBtn.textContent = `🌸 Tap for Sweet Note (1/${sweetNotes.length}): ${sweetNotes[0]}`;
+        launchFireworkSalvo();
+        spawnHeartBurst(W * 0.5, H * 0.45, 52);
+        typeLetters(
+          null,
+          letterTypeText,
+          'අපි එකට හිනාවුණු හැම මොහොතකම මට තේරුණේ ඔයා මට කොච්චර වටිනවද කියලයි. දෙසැම්බර් 4 කියන්නේ මගේ ලෝකෙට ලස්සනම තරුවක් ආපු දවස. කවදාවත් තනිවුණා කියලා හිතන්න එපා — ඕනෑම වෙලාවක මම ඔයා ළඟින්ම ඉන්නවා. ❤️',
+          78,
+          () => {
+            letterSealWrap.classList.add('show');
+            launchHeartFirework(W * 0.5, H * 0.76, 4.2);
+          }
+        );
+      } else if (num === 4) {
+        stepBadge.textContent = '✨ 4/4 • 17th Promise';
+        endingScene.classList.add('active');
+        launchFireworkSalvo();
+        spawnHeartBurst(W * 0.5, H * 0.4, 60);
+        typeLetters(
+          null,
+          endingTypeText,
+          '17ක් වෙන මේ අලුත් පරිච්ඡේදයේ හැම හීනයක්ම, හැම සිනහවක්ම ඔයාට ලැබෙන්න ඕනේ. මොන දේ ආවත් මගේ ආදරේයි, මගේ සහයෝගයයි හැමදාම ඔයා එක්ක තියෙනවා. Happy 17th Birthday, Dinu Manika! 💖✨',
+          78
+        );
+      }
+    }
+
+    farBowUnit.addEventListener('pointerdown', (e) => {
+      if (arrowFired || currentStage !== 1) return;
+      e.stopPropagation();
+      pulling = true;
+      pStartX = e.clientX;
+      pStartY = e.clientY;
+      arrowShaft.style.transition = 'none';
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!pulling || arrowFired) return;
+      const dx = pStartX - e.clientX;
+      const dy = e.clientY - pStartY;
+      pullAmt = Math.max(0, Math.min(72, dx));
+      const ang = Math.max(-18, Math.min(18, -dy * 0.14));
+      const sx = 28 - pullAmt * 0.58;
+      bowString.setAttribute('points', `28,16 ${sx.toFixed(1)},120 28,224`);
+      arrowShaft.style.transform = `translate3d(${(-pullAmt * 0.58).toFixed(1)}px, calc(-50% + ${(dy * 0.22).toFixed(1)}px), 0px) rotate(${ang.toFixed(1)}deg)`;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!pulling || arrowFired) return;
+      pulling = false;
+      if (pullAmt < 10) {
+        resetBow();
+        return;
+      }
+      arrowFired = true;
+      bowGuidePill.textContent = '💘 Flying across to the heart...';
+
+      const aRect = arrowShaft.getBoundingClientRect();
+      const tRect = heartTargetBadge.getBoundingClientRect();
+      const tx = tRect.left + tRect.width * 0.5 - aRect.left;
+      const ty = tRect.top + tRect.height * 0.5 - aRect.top;
+
+      bowString.setAttribute('points', '28,16 28,120 28,224');
+      arrowShaft.style.transition = 'transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1)';
+      arrowShaft.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0px) scale(1.15)`;
+
+      stageTimers.push(setTimeout(() => {
+        arrowShaft.style.opacity = '0';
+        heartTargetBadge.classList.add('hit-glow');
+        bowGuidePill.style.display = 'none';
+        const cxP = tRect.left + tRect.width * 0.5;
+        const cyP = tRect.top + tRect.height * 0.5;
+        startHeartTrailAround(cxP, cyP, 96);
+        spawnHeartBurst(cxP, cyP, 48);
+        launchFireworkSalvo();
+        typeLetters(
+          shotTypeCard,
+          shotTypeText,
+          'මගේ හදවතේ target එක හැමදාම ඔයා තමයි, Dinu Manika... දුන්නෙන් විදපු ඊතලේ වගේම, ඔයා මගේ ජීවිතේට ඇවිත් හැමදේම ලස්සන කළා. 💖',
+          74
+        );
+      }, 550));
+
+      stageTimers.push(setTimeout(() => {
+        if (currentStage === 1) goStage(2);
+      }, 9400));
+    });
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      startSound();
+      startScreen.classList.add('hide');
+      setTimeout(() => {
+        hudBar.classList.add('show');
+        goStage(1);
+      }, 420);
+    });
+
+    document.getElementById('fireworksBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      launchFireworkSalvo();
+      spawnHeartBurst(W * 0.5, H * 0.4, 30);
+    });
+
+    document.getElementById('nextStageBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goStage(currentStage < 4 ? currentStage + 1 : 1);
+    });
+
+    document.getElementById('replayStageBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goStage(1);
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPlaying) { stopSound(); e.target.textContent = '🔇 Music Off'; }
+      else { startSound(); e.target.textContent = '🔊 Music On'; }
+    });
+
+    sweetNoteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      noteIdx = (noteIdx + 1) % sweetNotes.length;
+      sweetNoteBtn.textContent = `🌸 Tap for Sweet Note (${noteIdx + 1}/${sweetNotes.length}): ${sweetNotes[noteIdx]}`;
+      const r = sweetNoteBtn.getBoundingClientRect();
+      launchHeartFirework(r.left + r.width * 0.5, r.top, 3.2);
+      spawnHeartBurst(r.left + r.width * 0.5, r.top, 16);
+    });
+
+    cakeBuildWrap.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sFlame.style.display = 'none';
+      cakeCaption.textContent = '🎉 ඉටිපන්දම නිවුණා! පහළ Heart එක Touch කරලා බලන්න ✨';
+      launchFireworkSalvo();
+      const r = cakeBuildWrap.getBoundingClientRect();
+      spawnHeartBurst(r.left + r.width * 0.5, r.top + 30, 50);
+
+      typeLetters(
+        finalWishCard,
+        finalTypeText,
+        '17ක් වෙන මේ ලස්සන දවසේ ඔයාගේ හිනාව කවදාවත් මැකෙන්න එපා, Sudu. ප්‍රාර්ථනාවක් කරන්න... ඒ හැම එකක්ම හැබෑ වෙන්න මම ඉන්නවා.',
+        115,
+        () => {
+          touchSealWrap.classList.add('show');
+          launchHeartFirework(W * 0.5, H * 0.68, 4.2);
+        }
+      );
+    });
+
+    touchSealWrap.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const rect = touchSealWrap.getBoundingClientRect();
+      const tx = rect.left + rect.width * 0.5;
+      const ty = rect.top + rect.height * 0.5;
+      launchHeartFirework(tx, ty, 4.8);
+      spawnHeartBurst(tx, ty, 52);
+      stageTimers.push(setTimeout(() => {
+        if (currentStage === 2) goStage(3);
+      }, 650));
+    });
+
+    letterSealWrap.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const rect = letterSealWrap.getBoundingClientRect();
+      const tx = rect.left + rect.width * 0.5;
+      const ty = rect.top + rect.height * 0.5;
+      launchHeartFirework(tx, ty, 5.0);
+      spawnHeartBurst(tx, ty, 56);
+      stageTimers.push(setTimeout(() => {
+        if (currentStage === 3) goStage(4);
+      }, 650));
+    });
+
+    document.getElementById('endingBurstBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      launchFireworkSalvo();
+      spawnHeartBurst(W * 0.5, H * 0.45, 50);
+    });
+
+    document.getElementById('endingReplayBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goStage(1);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        e.target.closest('button') ||
+        e.target.closest('.far-bow-unit') ||
+        e.target.closest('.cake-build-wrap') ||
+        e.target.closest('.touch-seal-wrap') ||
+        e.target.closest('.sweet-note-pill')
+      ) return;
+      launchHeartFirework(e.clientX, e.clientY, 3.8);
+      launchFirework(e.clientX, e.clientY);
+      spawnHeartBurst(e.clientX, e.clientY, 18);
+    });
+  </script>
+</body>
+</html>
